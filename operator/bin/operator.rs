@@ -88,7 +88,6 @@ async fn main() -> anyhow::Result<()> {
     if std::env::var("RUST_LOG").is_err() {
         std::env::set_var("RUST_LOG", "info");
     }
-    std::env::set_var("SP1_PRIVATE_KEY", "0x655f4ca58e26b0298afa39b4f065a9750e249f8903189719fb1d82c1df2f90e8");
     dotenv::dotenv().ok();
     setup_logger();
 
