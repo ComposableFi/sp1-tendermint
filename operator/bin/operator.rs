@@ -80,7 +80,8 @@ async fn main_2() -> anyhow::Result<()> {
 async fn main() -> anyhow::Result<()> {
 
     if std::env::var("TENDERMINT_RPC_URL").is_err() {
-        std::env::set_var("TENDERMINT_RPC_URL", "https://rpc-testnet5.composable-cosmos.composablenodes.tech/");
+        panic!("TENDERMINT_RPC_URL environment variable is not set. Testnet : https://rpc-testnet5.composable-cosmos.composablenodes.tech/, Mainnet : https://rpc.composable-cosmos.composablenodes.tech/");
+        // std::env::set_var("TENDERMINT_RPC_URL", "https://rpc-testnet5.composable-cosmos.composablenodes.tech/");
     }
     if std::env::var("SP1_PROVER").is_err() {
         std::env::set_var("SP1_PROVER", "network");
