@@ -3,7 +3,7 @@ FROM rust:bookworm as builder
 WORKDIR /operator
 COPY . /operator
 
-RUN cargo build --release 
+RUN cd operator; cargo build --release 
 
 
 FROM debian:bookworm-slim
