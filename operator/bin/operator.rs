@@ -79,17 +79,16 @@ async fn main_2() -> anyhow::Result<()> {
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
 
-    // if std::env::var("TENDERMINT_RPC_URL").is_err() {
-        // panic!("TENDERMINT_RPC_URL environment variable is not set. Testnet : https://rpc-testnet5.composable-cosmos.composablenodes.tech/, Mainnet : https://rpc.composable-cosmos.composablenodes.tech/");
-        std::env::set_var("TENDERMINT_RPC_URL", "https://rpc-testnet5.composable-cosmos.composablenodes.tech/");
-    // }
-    // if std::env::var("SP1_PROVER").is_err() {
+    if std::env::var("TENDERMINT_RPC_URL").is_err() {
+        panic!("TENDERMINT_RPC_URL environment variable is not set. Testnet : https://rpc-testnet5.composable-cosmos.composablenodes.tech/, Mainnet : https://rpc.composable-cosmos.composablenodes.tech/");
+        // std::env::set_var("TENDERMINT_RPC_URL", "https://rpc-testnet5.composable-cosmos.composablenodes.tech/");
+    }
+    if std::env::var("SP1_PROVER").is_err() {
         std::env::set_var("SP1_PROVER", "network");
-    // }
-    // if std::env::var("RUST_LOG").is_err() {
+    }
+    if std::env::var("RUST_LOG").is_err() {
         std::env::set_var("RUST_LOG", "info");
-    // }
-    std::env::set_var("SP1_PRIVATE_KEY", "0x655f4ca58e26b0298afa39b4f065a9750e249f8903189719fb1d82c1df2f90e8");
+    }
     dotenv::dotenv().ok();
     setup_logger();
 
