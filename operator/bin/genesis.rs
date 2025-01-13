@@ -1,6 +1,7 @@
 use clap::Parser;
-use sp1_sdk::{utils::setup_logger, HashableKey, MockProver, Prover};
+use sp1_sdk::{utils::setup_logger, HashableKey, Prover};
 use tendermint_operator::{util::TendermintRPCClient, TENDERMINT_ELF};
+use sp1_sdk::ProverClient;
 
 #[derive(Parser, Debug)]
 #[clap(author, version, about, long_about = None)]
@@ -24,7 +25,7 @@ async fn main() -> anyhow::Result<()> {
     let args = GenesisArgs::parse();
 
     // Generate the vkey hash to use in the contract.
-    let prover = MockProver::new();
+    let prover = ProverClient::builder().mock().build();
     let (_, vk) = prover.setup(TENDERMINT_ELF);
     let tendermint_client = TendermintRPCClient::default();
 
