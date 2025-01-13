@@ -4,6 +4,11 @@ An example of a Tendermint light client on Ethereum powered by SP1.
 
 ## Overview
 
+Migration to v4.
+need to set 2 env variable
+- NETWORK_RPC_URL=https://rpc.production2.succinct.tools
+- instead SP1_PRIVATE_KEY need to set NETWORK_PRIVATE_KEY
+
 The SP1 Tendermint template is a simple example of a ZK Tendermint light client on Ethereum powered by SP1. It demonstrates how to use SP1 to generate a proof of the update between two Tendermint headers and verify it on Ethereum.
 
 * The `contracts` directory contains a Solidity contract that implements the Tendermint light client.
