@@ -6,7 +6,7 @@ mod types;
 pub mod util;
 
 // The path to the ELF file for the Succinct zkVM program.
-pub const TENDERMINT_ELF: &[u8] = include_bytes!("../../program/elf/tendermint-light-client");
+pub const TENDERMINT_ELF: &[u8] = include_bytes!("../../program/elf/tendermint-program");
 
 pub struct TendermintProver {
     pub prover_client: sp1_sdk::EnvProver,
