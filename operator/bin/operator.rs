@@ -78,7 +78,6 @@ async fn main_2() -> anyhow::Result<()> {
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-
     if std::env::var("TENDERMINT_RPC_URL").is_err() {
         panic!("TENDERMINT_RPC_URL environment variable is not set. Testnet : https://rpc-testnet5.composable-cosmos.composablenodes.tech/, Mainnet : https://rpc.composable-cosmos.composablenodes.tech/");
         // std::env::set_var("TENDERMINT_RPC_URL", "https://rpc-testnet5.composable-cosmos.composablenodes.tech/");
@@ -115,17 +114,15 @@ async fn main() -> anyhow::Result<()> {
     // let contract_latest_height = U256::abi_decode(&contract_latest_height, true).unwrap();
     // let trusted_block_height: u64 = contract_latest_height.try_into().unwrap();
 
-    // let chain_latest_block_height = 0u64; 
-    // let trusted_block_height = 0u64; 
+    // let chain_latest_block_height = 0u64;
+    // let trusted_block_height = 0u64;
 
-    if chain_latest_block_height < trusted_block_height{
+    if chain_latest_block_height < trusted_block_height {
         panic!("Chain latest block height is less than trusted block height");
     }
 
     if trusted_block_height == 0 {
-        panic!(
-            "No trusted height found on the contract. Something is wrong with the contract."
-        );
+        panic!("No trusted height found on the contract. Something is wrong with the contract.");
     }
 
     // let chain_latest_block_height = tendermint_rpc_client.get_latest_block_height().await;
@@ -134,10 +131,7 @@ async fn main() -> anyhow::Result<()> {
         .await;
 
     // Generate a proof of the transition from the trusted block to the target block.
-    let proof_data =
-        prover.generate_tendermint_proof(&trusted_light_block, &target_light_block);
-
-    
+    let proof_data = prover.generate_tendermint_proof(&trusted_light_block, &target_light_block);
 
     // // Construct the on-chain call and relay the proof to the contract.
     let verify_tendermint_proof_call_data = SP1Tendermint::verifyTendermintProofCall {

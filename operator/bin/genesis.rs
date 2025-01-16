@@ -1,7 +1,7 @@
 use clap::Parser;
+use sp1_sdk::ProverClient;
 use sp1_sdk::{utils::setup_logger, HashableKey, Prover};
 use tendermint_operator::{util::TendermintRPCClient, TENDERMINT_ELF};
-use sp1_sdk::ProverClient;
 
 #[derive(Parser, Debug)]
 #[clap(author, version, about, long_about = None)]
@@ -40,7 +40,12 @@ async fn main() -> anyhow::Result<()> {
         )
     };
 
-    println!("TENDERMINT_VKEY_HASH={} TRUSTED_HEIGHT={} TRUSTED_HEADER_HASH={}", vk.bytes32(), trusted_height, trusted_header_hash);
+    println!(
+        "TENDERMINT_VKEY_HASH={} TRUSTED_HEIGHT={} TRUSTED_HEADER_HASH={}",
+        vk.bytes32(),
+        trusted_height,
+        trusted_header_hash
+    );
 
     Ok(())
 }
